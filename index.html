@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlosforFlowers Handcrafted with Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:       #e8a0a8;
+      --rose-light: #f5d5d9;
+      --rose-deep:  #c9717d;
+      --sage:       #8fad8c;
+      --sage-light: #d4e6d3;
+      --cream:      #fdf6ef;
+      --lavender:   #c9b8d8;
+      --lav-light:  #ede5f5;
+      --warm-white: #fffaf6;
+      --text-dark:  #3d2e2e;
+      --text-mid:   #6b5050;
+      --text-light: #9e7e7e;
+      --shadow:     0 4px 24px rgba(61,46,46,.10);
+      --radius:     18px;
+      --transition: .3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ─── TYPOGRAPHY ───────────────────────────────────────────── */
+    .script {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+    .serif { font-family: 'Playfair Display', serif; }
+
+    h1, h2, h3 { line-height: 1.25; }
+
+    /* ─── UTILITY ──────────────────────────────────────────────── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 560px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      outline: none;
+    }
+
+    .btn-primary {
+      background: var(--rose-deep);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(201,113,125,.35);
+    }
+    .btn-primary:hover {
+      background: #b85f6a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(201,113,125,.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--rose-deep);
+      border: 2px solid var(--rose-deep);
+    }
+    .btn-outline:hover {
+      background: var(--rose-deep);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ─── DECORATIVE SHAPES ────────────────────────────────────── */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: .45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ──────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    nav.scrolled {
+      background: rgba(253,246,239,.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 16px rgba(61,46,46,.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--rose-deep);
+      letter-spacing: -.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--rose-deep); }
+
+    .nav-cta { display: block; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--rose-deep);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Mobile nav */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--text-dark);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--rose-deep); }
+    .mobile-close {
+      position: absolute;
+      top: 22px; right: 24px;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: var(--text-mid);
+      cursor: pointer;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fdf0f3 0%, #fdf6ef 50%, #f0ede8 100%);
+      padding-top: 80px;
+    }
+
+    .hero-blob-1 {
+      width: 520px; height: 520px;
+      background: var(--rose-light);
+      top: -120px; right: -100px;
+    }
+    .hero-blob-2 {
+      width: 380px; height: 380px;
+      background: var(--lav-light);
+      bottom: -80px; left: -80px;
+    }
+    .hero-blob-3 {
+      width: 260px; height: 260px;
+      background: var(--sage-light);
+      top: 30%; right: 30%;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-text { max-width: 540px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--rose-light);
+      color: var(--rose-deep);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '✿'; font-size: 1rem; }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-style: italic;
+      color: var(--text-dark);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .hero-title span { color: var(--rose-deep); }
+
+    .hero-tagline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-mid);
+      font-weight: 300;
+      margin-bottom: 36px;
+      letter-spacing: .02em;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Illustrated card mockup */
+    .card-mockup {
+      position: relative;
+      width: 340px;
+      height: 420px;
+    }
+
+    .card-back {
+      position: absolute;
+      width: 280px;
+      height: 360px;
+      background: var(--lav-light);
+      border-radius: 20px;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      box-shadow: var(--shadow);
+    }
+
+    .card-front {
+      position: absolute;
+      width: 280px;
+      height: 360px;
+      background: var(--cream);
+      border-radius: 20px;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) rotate(3deg);
+      box-shadow: 0 8px 32px rgba(61,46,46,.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .card-yarn-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 90px;
+      background: linear-gradient(135deg, var(--rose-light), var(--rose));
+      border-radius: 20px 20px 50% 50% / 20px 20px 40px 40px;
+    }
+
+    .card-flower {
+      position: relative;
+      z-index: 1;
+      margin-top: 40px;
+      font-size: 3.5rem;
+      line-height: 1;
+    }
+
+    .card-text-mock {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .card-text-mock .ctm-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--rose-deep);
+    }
+    .card-text-mock .ctm-sub {
+      font-size: .78rem;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* yarn stitches */
+    .yarn-stitch {
+      position: absolute;
+      z-index: 1;
+    }
+    .yarn-stitch svg { display: block; }
+
+    /* floating elements */
+    .float-tag {
+      position: absolute;
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 4px 18px rgba(61,46,46,.12);
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: floatY 4s ease-in-out infinite;
+    }
+    .float-tag-1 { bottom: 30px; left: -10px; animation-delay: 0s; }
+    .float-tag-2 { top: 20px; right: -10px; animation-delay: 1.5s; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* ─── ABOUT ────────────────────────────────────────────────── */
+    #about {
+      padding: 100px 0;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-blob {
+      width: 400px; height: 400px;
+      background: var(--sage-light);
+      top: -100px; right: -100px;
+    }
+
+    .about-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-illustration {
+      display: flex;
+      justify-content: center;
+    }
+
+    .about-frame {
+      position: relative;
+      width: 320px;
+      height: 360px;
+    }
+
+    .about-bg-shape {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: var(--sage-light);
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      top: 30px; left: 10px;
+    }
+
+    .about-photo-placeholder {
+      position: relative;
+      z-index: 1;
+      width: 280px;
+      height: 320px;
+      background: linear-gradient(145deg, var(--rose-light), var(--lav-light));
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      top: 20px;
+      left: 20px;
+    }
+
+    .about-photo-placeholder .big-icon { font-size: 4rem; }
+    .about-photo-placeholder p {
+      font-size: .85rem;
+      color: var(--text-mid);
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .about-content {}
+    .about-content p {
+      color: var(--text-mid);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+    }
+    .stat-label {
+      font-size: .8rem;
+      color: var(--text-light);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* ─── PRODUCTS ─────────────────────────────────────────────── */
+    #products {
+      padding: 100px 0;
+      background: var(--warm-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .products-blob {
+      width: 500px; height: 500px;
+      background: var(--lav-light);
+      bottom: -150px; left: -150px;
+    }
+
+    .products-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .products-header .section-sub { margin: 0 auto; }
+
+    .products-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(61,46,46,.15);
+    }
+
+    .product-img {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,.04));
+    }
+
+    .product-img-1 { background: linear-gradient(135deg, #fde8ec, #f5c6cc); }
+    .product-img-2 { background: linear-gradient(135deg, #e8f5e8, #c6dcc6); }
+    .product-img-3 { background: linear-gradient(135deg, #ede5f5, #d4c6e8); }
+
+    .product-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: var(--rose-deep);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .product-body {
+      padding: 22px 24px 26px;
+    }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .product-desc {
+      font-size: .9rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+    }
+    .product-price span {
+      font-size: .8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      color: var(--text-light);
+    }
+
+    .btn-sm {
+      padding: 9px 20px;
+      font-size: .85rem;
+    }
+
+    /* ─── WHY US ────────────────────────────────────────────────── */
+    #why {
+      padding: 100px 0;
+      background: linear-gradient(160deg, var(--rose-light) 0%, var(--lav-light) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .why-header .section-sub { margin: 0 auto; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(61,46,46,.08);
+      transition: transform var(--transition);
+    }
+    .why-card:hover { transform: translateY(-6px); }
+
+    .why-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 20px;
+    }
+    .why-icon-1 { background: var(--rose-light); }
+    .why-icon-2 { background: var(--sage-light); }
+    .why-icon-3 { background: var(--lav-light); }
+
+    .why-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .why-desc {
+      font-size: .9rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ─── CONTACT ──────────────────────────────────────────────── */
+    #contact {
+      padding: 100px 0;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-blob {
+      width: 450px; height: 450px;
+      background: var(--rose-light);
+      top: -100px; right: -120px;
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .contact-info {}
+    .contact-info p {
+      color: var(--text-mid);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .contact-options {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-option {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 2px 12px rgba(61,46,46,.07);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .contact-option:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 20px rgba(61,46,46,.12);
+    }
+
+    .co-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .co-icon-ig { background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7); }
+    .co-icon-em { background: var(--sage-light); }
+
+    .co-text {}
+    .co-label {
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-light);
+    }
+    .co-value {
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    /* Form */
+    .contact-form {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e8ddd8;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      color: var(--text-dark);
+      background: var(--warm-white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(232,160,168,.2);
+    }
+    .form-group textarea { min-height: 100px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    .form-success .fs-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .form-success p { color: var(--text-mid); }
+
+    /* ─── FOOTER ───────────────────────────────────────────────── */
+    footer {
+      background: var(--text-dark);
+      color: #c9b0b0;
+      padding: 48px 0 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--rose-light);
+    }
+
+    .footer-tagline {
+      font-size: .9rem;
+      color: #9e8080;
+      max-width: 360px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+    }
+    .social-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background var(--transition), transform var(--transition);
+      cursor: pointer;
+    }
+    .social-btn:hover {
+      background: var(--rose-deep);
+      transform: translateY(-3px);
+    }
+
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .footer-copy {
+      font-size: .8rem;
+      color: #7a6060;
+    }
+
+    /* ─── SCROLL REVEAL ────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-visual { order: -1; }
+      .hero-actions { justify-content: center; }
+      .card-mockup { width: 280px; height: 340px; }
+      .card-front, .card-back { width: 230px; height: 290px; }
+      .float-tag-1 { left: 0; }
+      .float-tag-2 { right: 0; }
+
+      .about-inner { grid-template-columns: 1fr; }
+      .about-illustration { order: -1; }
+
+      .products-grid { grid-template-columns: 1fr 1fr; }
+
+      .why-grid { grid-template-columns: 1fr 1fr; }
+
+      .contact-inner { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-stats { gap: 20px; }
+      .hero-title { font-size: 2.4rem; }
+    }
+
+    /* ─── DECORATIVE YARN LINES ────────────────────────────────── */
+    .yarn-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .yarn-line {
+      height: 2px;
+      width: 40px;
+      background: linear-gradient(90deg, transparent, var(--rose), transparent);
+      border-radius: 2px;
+    }
+    .yarn-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose-deep); }
+
+    /* ─── BACK TO TOP ──────────────────────────────────────────── */
+    #back-top {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 46px; height: 46px;
+      background: var(--rose-deep);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 16px rgba(201,113,125,.4);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 90;
+      border: none;
+    }
+    #back-top.show { opacity: 1; transform: translateY(0); }
+    #back-top:hover { background: #b85f6a; }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ─────────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">FLOS</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary btn-sm nav-cta">Order Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#products" class="mobile-link">Shop</a>
+    <a href="#why" class="mobile-link">Why Us</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="#contact" class="btn btn-primary">Order Now</a>
+  </div>
+
+  <!-- ─── HERO ───────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="blob hero-blob-1"></div>
+    <div class="blob hero-blob-2"></div>
+    <div class="blob hero-blob-3"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-badge">Mother's Day Collection 2026</div>
+          <h1 class="hero-title">
+            <span>FLOS</span>
+          </h1>
+          <p class="hero-tagline">Handcrafted with love, stitched for Mom</p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">Shop Now ✿</a>
+            <a href="#about" class="btn btn-outline">Our Story</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="card-mockup">
+            <div class="card-back"></div>
+            <div class="card-front">
+              <div class="card-yarn-top"></div>
+              <!-- SVG yarn stitches -->
+              <svg class="yarn-stitch" style="position:absolute;top:60px;left:20px;opacity:.6" width="60" height="30" viewBox="0 0 60 30">
+                <path d="M5 15 Q15 5 25 15 Q35 25 45 15 Q55 5 60 15" fill="none" stroke="#c9717d" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <svg class="yarn-stitch" style="position:absolute;top:72px;right:18px;opacity:.5" width="40" height="20" viewBox="0 0 40 20">
+                <path d="M2 10 Q10 2 18 10 Q26 18 34 10" fill="none" stroke="#8fad8c" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div class="card-flower">🌸</div>
+              <div class="card-text-mock">
+                <div class="ctm-title">Happy Mother's Day</div>
+                <div class="ctm-sub">Made with yarn &amp; love ✦</div>
+              </div>
+              <!-- bottom yarn detail -->
+              <svg style="position:absolute;bottom:24px;opacity:.5" width="180" height="20" viewBox="0 0 180 20">
+                <path d="M10 10 Q25 2 40 10 Q55 18 70 10 Q85 2 100 10 Q115 18 130 10 Q145 2 160 10 Q170 14 175 10" fill="none" stroke="#c9b8d8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="float-tag float-tag-1">
+              <span>🧶</span> Yarn-sewn cards
+            </div>
+            <div class="float-tag float-tag-2">
+              <span>💜</span> Handmade
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ──────────────────────────────────────────────── -->
+  <section id="about">
+    <div class="blob about-blob"></div>
+    <div class="container">
+      <div class="about-inner">
+
+        <div class="about-illustration reveal">
+          <div class="about-frame">
+            <div class="about-bg-shape"></div>
+            <div class="about-photo-placeholder">
+              <div class="big-icon">🌷</div>
+              <p>The Perfect Gift</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal reveal-delay-1">
+          <span class="section-label">Our Story</span>
+          <div class="yarn-divider">
+            <div class="yarn-line"></div>
+            <div class="yarn-dot"></div>
+            <div class="yarn-line"></div>
+          </div>
+          <h2 class="section-title">Made by hand,<br><em>given from the heart</em></h2>
+          <p>Hey! We're Andrew and Gabe, two Marketing 9 students who turned a simple idea into something we're really proud of. Our products are handmade cards with real yarn sewn right into them, giving them a texture and look that feels way more personal than anything you'd find in a store. We also make crocheted pieces like flowers and keychains that pair perfectly with the cards.</p>
+          <p>Every piece is made by hand, with a lot of care put into each one. We started this because we wanted to create gifts that actually mean something, and we think that's exactly what these are. 🌸</p>
+
+          <div class="about-stats">
+            <div class="stat">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Handmade</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">1-of-1</div>
+              <div class="stat-label">Unique Designs</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">💛</div>
+              <div class="stat-label">Made with Love</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRODUCTS ───────────────────────────────────────────── -->
+  <section id="products">
+    <div class="blob products-blob"></div>
+    <div class="container">
+      <div class="products-header reveal">
+        <span class="section-label">Shop the Collection</span>
+        <div class="yarn-divider">
+          <div class="yarn-line"></div>
+          <div class="yarn-dot"></div>
+          <div class="yarn-line"></div>
+        </div>
+        <h2 class="section-title">Handcrafted Gifts<br><em>She'll Treasure Forever</em></h2>
+        <p class="section-sub">Each item is made to order, so no two pieces are exactly alike. DM to place your order before it sells out!</p>
+      </div>
+
+      <div class="products-grid">
+
+        <div class="product-card reveal">
+          <div class="product-img product-img-1">
+            <span>💌</span>
+            <div class="product-badge">Best Seller</div>
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Embroidery Mothers Day Card</h3>
+            <p class="product-desc">A beautifully designed greeting card with real yarn hand-sewn into a floral or heart pattern. Thick cardstock, full of texture and love.</p>
+            <div class="product-footer">
+              <div class="product-price">$2 <span>/ card</span></div>
+              <a href="#contact" class="btn btn-primary btn-sm">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-img product-img-2">
+            <img src="rose-keychain.webp" alt="Crochet Rose Keychain" style="width:140px;height:140px;object-fit:cover;border-radius:12px;" />
+            <div class="product-badge">New</div>
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Flower Crochet Keychains</h3>
+            <p class="product-desc">Beautiful handmade crocheted flower keychains in various designs. Each one is unique and makes the perfect accessory or gift attachment.</p>
+            <div class="product-footer">
+              <div class="product-price">$4 <span>/ keychain</span></div>
+              <a href="#contact" class="btn btn-primary btn-sm">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-img product-img-3">
+            <span>🎁</span>
+            <div class="product-badge">Popular</div>
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Card & Keychain Bundle</h3>
+            <p class="product-desc">The perfect combo: a yarn-sewn card paired with a crocheted flower keychain. Wrapped up and ready to gift, no wrapping needed!</p>
+            <div class="product-footer">
+              <div class="product-price">$5 <span>/ bundle</span></div>
+              <a href="#contact" class="btn btn-primary btn-sm">Order</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHY US ─────────────────────────────────────────────── -->
+  <section id="why">
+    <div class="container">
+      <div class="why-header reveal">
+        <span class="section-label">Why FlosforFlowers</span>
+        <div class="yarn-divider">
+          <div class="yarn-line"></div>
+          <div class="yarn-dot"></div>
+          <div class="yarn-line"></div>
+        </div>
+        <h2 class="section-title">Gifts that feel as good<br><em>as they look</em></h2>
+        <p class="section-sub">Here's what makes every FlosforFlowers creation a little extra special.</p>
+      </div>
+
+      <div class="why-grid">
+
+        <div class="why-card reveal">
+          <div class="why-icon why-icon-1">🧵</div>
+          <h3 class="why-title">Handmade with Care</h3>
+          <p class="why-desc">Every card and crochet piece is made with care using both hand techniques and machines. We combine traditional craftsmanship with modern tools to create beautiful, quality pieces just for you.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-icon why-icon-2">✨</div>
+          <h3 class="why-title">Unique Designs</h3>
+          <p class="why-desc">Because each item is handmade, no two are exactly the same. Your mom gets something truly one-of-a-kind that can't be found in any store.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-icon why-icon-3">💝</div>
+          <h3 class="why-title">Perfect Gift for Mom</h3>
+          <p class="why-desc">Thoughtful, personal, and beautiful, these gifts say "I love you" in a way that a store-bought card never could. Made by a teen, for the moms we adore.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ────────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="blob contact-blob"></div>
+    <div class="container">
+      <div class="contact-inner">
+
+        <div class="contact-info reveal">
+          <span class="section-label">Get in Touch</span>
+          <div class="yarn-divider" style="justify-content:flex-start;">
+            <div class="yarn-line"></div>
+            <div class="yarn-dot"></div>
+            <div class="yarn-line"></div>
+          </div>
+          <h2 class="section-title">Ready to order?<br><em>Let's chat! 🌸</em></h2>
+          <p>Orders are made to order, so the sooner you reach out, the better! Fill in the form or slide into my DMs on Instagram. I'd love to help you find the perfect gift for your mom.</p>
+
+          <div class="contact-options">
+            <a href="https://instagram.com/petalpeace.co" target="_blank" class="contact-option">
+              <div class="co-icon co-icon-ig">📸</div>
+              <div class="co-text">
+                <div class="co-label">Instagram</div>
+                <div class="co-value">@petalpeace.co</div>
+              </div>
+            </a>
+            <a href="mailto:088-gramirez@sd43.bc.ca" class="contact-option">
+              <div class="co-icon co-icon-em">✉️</div>
+              <div class="co-text">
+                <div class="co-label">Email</div>
+                <div class="co-value">088-gramirez@sd43.bc.ca</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form reveal reveal-delay-1" id="orderForm">
+          <h3 class="form-title">Place an Order ✿</h3>
+          <form id="theForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">Your Name</label>
+                <input type="text" id="fname" placeholder="e.g. Sarah" required />
+              </div>
+              <div class="form-group">
+                <label for="femail">Email / Instagram</label>
+                <input type="text" id="femail" placeholder="@handle or email" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fitem">Item(s) Interested In</label>
+              <select id="fitem">
+                <option value="">Select a product</option>
+                <option>Embroidery Mothers Day Card ($2)</option>
+                <option>Flower Crochet Keychains ($4)</option>
+                <option>Card & Keychain Bundle ($5)</option>
+                <option>Custom / Not Sure Yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fmsg">Message / Special Requests</label>
+              <textarea id="fmsg" placeholder="Any special colours, messages, or details you'd like? Let me know! 💛"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send My Order Request ✿</button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="fs-icon">🌸</div>
+            <h3 class="form-title" style="margin-bottom:8px;">Thank you!</h3>
+            <p>Your order request has been received. I'll get back to you within 24 hours. Can't wait to make something special for you! 💛</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">FLOS</div>
+        <p class="footer-tagline">Handcrafted with love, stitched with care. Made by Andrew and Gabe with a passion for yarn and creativity.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/petalpeace.co" target="_blank" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="mailto:088-gramirez@sd43.bc.ca" class="social-btn" aria-label="Email">✉️</a>
+        </div>
+        <div class="footer-divider"></div>
+        <p class="footer-copy">© 2026 FLOS. All rights reserved. Made with 🧶 and lots of love.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-top" aria-label="Back to top">↑</button>
+
+  <!-- ─── JAVASCRIPT ─────────────────────────────────────────── -->
+  <script>
+    // ── Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+      document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+    });
+
+    // ── Back to top
+    document.getElementById('back-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ── Mobile menu
+    const hamburger   = document.getElementById('hamburger');
+    const mobileMenu  = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+    const mobileLinks = document.querySelectorAll('.mobile-link, .mobile-menu .btn');
+
+    hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+    mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    mobileLinks.forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    // ── Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+
+    // ── Form submit (demo)
+    document.getElementById('theForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name  = document.getElementById('fname').value.trim();
+      const email = document.getElementById('femail').value.trim();
+      if (!name || !email) {
+        alert('Please fill in your name and contact info!');
+        return;
+      }
+      this.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    });
+
+    // ── Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
